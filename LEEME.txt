@@ -1,0 +1,25 @@
+# Crossplay 2.0 para Scam With Your Friends
+
+## Instalar o actualizar
+
+1. Cierra el juego y extrae el ZIP completo.
+2. Abre Instalar.cmd sin mover la carpeta Datos. Para escuchar a otros, instala el mod también en tu PC.
+3. Inicia el juego desde Steam. En el ordenador de la oficina, abre Escamazón → Crossplay → Descargar gratis. Está disponible desde el día 1.
+
+## Ver YouTube
+
+Reproduce el vídeo en una ventana aparte y déjala sin minimizar. Vuelve con Alt+Tab, abre Crossplay y pulsa Ver junto al navegador. Si no aparece, pulsa Actualizar o Ver todas.
+
+## Compartir con la sala
+
+1. Pulsa Recortar y arrastra un marco alrededor del vídeo.
+2. Silencia las demás pestañas. Se comparte todo el sonido del navegador, incluso el de otras ventanas del mismo proceso.
+3. Pulsa Compartir → Emitir. Mantén abierto el ordenador del juego.
+
+Tu monitor empieza en privado. Al emitir, toda la sala puede ver el recorte y este puede aparecer en las grabaciones del juego. Pulsa Dejar de compartir para volver al modo privado.
+
+## Escuchar a un amigo
+
+Acércate a su monitor. El volumen baja al alejarte. Usa F7 para bajar el sonido de los monitores y F8 para subirlo. Si eres quien emite, controla tu propio sonido desde el navegador.
+
+Para desinstalar, cierra el juego y abre Desinstalar.cmd.

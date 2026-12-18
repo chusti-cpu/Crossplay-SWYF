@@ -1,0 +1,36 @@
+[h1]¿Una pausa en la oficina?[/h1]
+Pon un vídeo en YouTube, vuelve al juego y míralo en el ordenador de tu puesto. Crossplay añade una aplicación gratuita a Escamazón desde el día 1.
+
+[b]Crossplay 2.0 · Mod no oficial para Windows[/b]
+La captura local de vídeo y audio está probada. El modo compartido es experimental y aún falta comprobarlo entre dos jugadores.
+
+[h1]Instalación[/h1]
+[url=https://github.com/chusti-cpu/Crossplay-SWYF/releases/tag/v2.0.0-beta.1]Descargar Crossplay 2.0[/url]
+
+[olist]
+[*]Cierra el juego y extrae el ZIP completo.
+[*]Ejecuta [b]Instalar.cmd[/b] junto a la carpeta Datos. El paquete incluye BepInEx.
+[*]Inicia el juego desde Steam. En el ordenador de tu puesto, entra en [b]Escamazón → Crossplay → Descargar gratis[/b]. Si ya lo tienes, pulsa Abrir.
+[/olist]
+
+[h1]Cómo ver YouTube[/h1]
+[olist]
+[*]Reproduce el vídeo en una ventana aparte. Deja la pestaña activa y la ventana sin minimizar.
+[*]Vuelve al juego con [b]Alt+Tab[/b]. Abre Crossplay y pulsa [b]Ver[/b] junto al navegador.
+[*]Pulsa [b]Recortar[/b] y dibuja un marco alrededor del vídeo. Controla la pausa y tu volumen desde el navegador.
+[/olist]
+
+[h1]Ver un vídeo con amigos · Experimental[/h1]
+[b]Empiezas en privado.[/b] Al emitir, toda la sala puede ver el recorte, que también puede aparecer en las grabaciones del juego. El audio incluye otras pestañas y ventanas del mismo proceso del navegador. Siléncialas antes de compartir.
+
+[b]Si emites[/b], pulsa Compartir → Emitir después de recortar. Mantén abierto el ordenador del juego. Pulsa Dejar de compartir para volver al modo privado.
+
+[b]Si vas a escuchar[/b], instala también Crossplay 2.0 y acércate al monitor de tu amigo. El sonido está diseñado para bajar al alejarte. Usa F7 para bajar el volumen de los monitores y F8 para subirlo.
+
+[h1]Preguntas rápidas[/h1]
+[b]¿No aparece el navegador?[/b] Restaura la ventana, vuelve con Alt+Tab y pulsa Actualizar o Ver todas.
+
+[b]¿Cómo lo desinstalo?[/b] Cierra el juego y ejecuta Desinstalar.cmd desde la carpeta que extrajiste.
+
+[b]¿Has probado el modo compartido?[/b] Cuéntame en los comentarios si se veía el vídeo y si el volumen cambiaba al alejarte. Indica qué navegador usabas y si eras el anfitrión o un invitado.
+
