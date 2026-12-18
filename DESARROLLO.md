@@ -23,3 +23,4 @@ Ejecuta .\Empaquetar.ps1 después de compilar. Envía únicamente Crossplay-Juga
 El capturador usa audio de proceso de Windows y entrega PCM mono a 48 kHz. La prueba genera un tono suave y comprueba la parada y el reinicio. El juego negocia una pista de audio adicional por conexión WebRTC. Cada receptor coloca un AudioSource en DisplayWorldPosition con atenuación lineal de 1 a 9 unidades.
 
 Para validar con dos equipos, comprueba el monitor en privado, emite un vídeo de prueba y revisa encuadre, sincronización y volumen de cerca y de lejos. Prueba F7 y F8, deja de compartir y verifica que se corta la señal. Repite al cambiar de pestaña, salir del PC y reconectar.
+En la beta 2 (versión interna 2.0.1), ejecuta .\tests\TestLanguage.ps1 después de compilar para comprobar la selección inicial, el cambio de idioma y la persistencia de la preferencia.

@@ -1,3 +1,4 @@
+using static Crossplay.Language;
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -105,24 +106,33 @@ namespace Crossplay
             details.style.flexShrink = 1;
             details.style.minWidth = 0;
             details.Add(Text("Crossplay", 20, Color.white, true));
-            details.Add(Text("YouTube y ventanas de tu PC  ·  Día 1", 14, Muted));
+            var subtitle = Text("", 14, Muted);
+            details.Add(subtitle);
             row.Add(details);
             Button button = null;
-            button = ActionButton(installed ? "Abrir" : "Descargar gratis", () =>
+            button = ActionButton(installed ? T("Abrir", "Open") : T("Descargar gratis", "Download for free"), () =>
             {
                 try
                 {
                     download();
-                    button.text = "Abrir";
+                    installed = true;
+                    button.text = T("Abrir", "Open");
                 }
                 catch (Exception ex)
                 {
                     Plugin.Log.LogError("No se pudo abrir Crossplay. " + ex);
-                    button.text = "Reintentar";
+                    button.text = T("Reintentar", "Retry");
                 }
             }, true);
             button.name = "crossplay-install";
             row.Add(button);
+            void RefreshLanguage()
+            {
+                subtitle.text = T("YouTube y ventanas de tu PC  ·  Día 1", "YouTube and PC windows  ·  Day 1");
+                button.text = installed ? T("Abrir", "Open") : T("Descargar gratis", "Download for free");
+            }
+            row.RegisterCallback<AttachToPanelEvent>(_ => { Language.Changed += RefreshLanguage; RefreshLanguage(); });
+            row.RegisterCallback<DetachFromPanelEvent>(_ => Language.Changed -= RefreshLanguage);
             return row;
         }
     }

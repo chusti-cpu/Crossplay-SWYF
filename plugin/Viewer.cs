@@ -1,3 +1,4 @@
+using static Crossplay.Language;
 using System;
 using System.IO;
 using Kolkata.UI;
@@ -38,15 +39,15 @@ namespace Crossplay
         private void RefreshBar()
         {
             bar.Clear();
-            mode = Stretch(Text(sharing ? "Compartiendo con la sala" : "Privado", 14, sharing ? Alert : Mint, true));
+            mode = Stretch(Text(sharing ? T("Compartiendo con la sala", "Sharing with the lobby") : T("Privado", "Private"), 14, sharing ? Alert : Mint, true));
             mode.style.whiteSpace = WhiteSpace.Normal;
             mode.style.flexBasis = 0;
             bar.Add(mode);
             if (confirming)
             {
-                mode.text = "La sala verá el recorte y oirá todo " + target.Program + ", incluso otras pestañas.";
-                bar.Add(ActionButton("Cancelar", Private));
-                bar.Add(ActionButton("Emitir", () =>
+                mode.text = T("La sala verá el recorte y oirá todo ", "The lobby will see the crop and hear all audio from ") + target.Program + T(", incluso otras pestañas.", ", including other tabs.");
+                bar.Add(ActionButton(T("Cancelar", "Cancel"), Private));
+                bar.Add(ActionButton(T("Emitir", "Go live"), () =>
                 {
                     if (!confirming || !ValidFrame()) { Private(); return; }
                     confirming = false;
@@ -54,11 +55,11 @@ namespace Crossplay
                     RefreshBar();
                 }, true));
             }
-            else if (sharing) bar.Add(ActionButton("Dejar de compartir", Private, true));
-            else bar.Add(ActionButton("Compartir", () =>
+            else if (sharing) bar.Add(ActionButton(T("Dejar de compartir", "Stop sharing"), Private, true));
+            else bar.Add(ActionButton(T("Compartir", "Share"), () =>
             {
                 if (texture == null || crop.Selecting || capture.Status != 1) return;
-                if (screen.uv == new Rect(0,0,1,1)) { mode.text = "Primero pulsa Recortar y marca el vídeo."; return; }
+                if (screen.uv == new Rect(0,0,1,1)) { mode.text = T("Primero pulsa Recortar y marca el vídeo.", "Choose Crop and frame the video first."); return; }
                 region = screen.uv;
                 title = target.CurrentTitle();
                 if (title.Length == 0) return;
@@ -116,7 +117,7 @@ namespace Crossplay
             catch (Exception ex)
             {
                 Plugin.Log.LogWarning("Captura interrumpida. " + ex.GetType().Name);
-                SelectWindow("Se interrumpió la captura. Vuelve a elegir la ventana.");
+                SelectWindow(T("Se interrumpió la captura. Vuelve a elegir la ventana.", "Capture stopped. Select the window again."));
             }
         }
 
@@ -148,13 +149,13 @@ namespace Crossplay
             Release();
             host.Clear();
             var header = Row(Panel, 58, 18);
-            header.Add(Stretch(Text("Elegir ventana", 20, Color.white, true)));
-            header.Add(ActionButton(allWindows ? "Navegadores" : "Ver todas", () =>
+            header.Add(Stretch(Text(T("Elegir ventana", "Choose a window"), 20, Color.white, true)));
+            header.Add(ActionButton(allWindows ? T("Navegadores", "Browsers") : T("Ver todas", "Show all"), () =>
             {
                 allWindows = !allWindows;
                 SelectWindow();
             }));
-            header.Add(ActionButton("Actualizar", () => SelectWindow()));
+            header.Add(ActionButton(T("Actualizar", "Refresh"), () => SelectWindow()));
             host.Add(header);
 
             var scroll = new ScrollView(ScrollViewMode.Vertical);
@@ -172,12 +173,12 @@ namespace Crossplay
                 scroll.Add(info);
             }
             if (error != null) Hint(error, Alert);
-            Hint("Deja YouTube en una ventana aparte, sin minimizar. Vuelve con Alt+Tab y pulsa Ver. Usa Recortar para enmarcar el vídeo.", Muted);
+            Hint(T("Deja YouTube en una ventana aparte, sin minimizar. Vuelve con Alt+Tab y pulsa Ver. Usa Recortar para enmarcar el vídeo.", "Keep YouTube open in a separate window without minimizing it. Alt+Tab back, select Watch, then Crop to frame the video."), Muted);
             var windows = WindowSource.List(allWindows);
             if (windows.Count == 0)
             {
-                Hint("No hay ventanas disponibles", Color.white, 19);
-                Hint("Abre YouTube en el navegador, deja la pestaña activa y pulsa Actualizar. También puedes pulsar Ver todas para elegir otra aplicación.", Muted);
+                Hint(T("No hay ventanas disponibles", "No windows available"), Color.white, 19);
+                Hint(T("Abre YouTube en el navegador, deja la pestaña activa y pulsa Actualizar. También puedes pulsar Ver todas para elegir otra aplicación.", "Leave YouTube in the active tab and select Refresh. Select Show all to choose another app."), Muted);
             }
 
             foreach (var window in windows)
@@ -190,24 +191,29 @@ namespace Crossplay
                 details.style.flexShrink = 1;
                 details.style.minWidth = 0;
                 var kind = window.YouTube ? "YouTube  ·  " + window.Program : window.Program;
-                details.Add(Text(window.Minimized ? kind + "  ·  Minimizada" : kind, 13, window.Minimized ? Alert : Mint, true));
+                details.Add(Text(window.Minimized ? kind + T("  ·  Minimizada", "  ·  Minimized") : kind, 13, window.Minimized ? Alert : Mint, true));
                 details.Add(Text(window.Title, 16, Color.white));
                 item.Add(details);
-                var play = ActionButton("Ver", () => Start(window), true);
+                var play = ActionButton(T("Ver", "Watch"), () => Start(window), true);
                 play.style.minWidth = 68;
                 item.Add(play);
                 scroll.Add(item);
             }
-            var footer = Row(Panel, 38, 18);
-            footer.Add(Stretch(Text("Privado hasta que pulses Compartir y confirmes.", 13, Muted)));
+            var footer = Row(Panel, 48, 18);
+            footer.Add(Stretch(Text(T("Privado hasta que pulses Compartir y confirmes.", "Private until you select Share and confirm."), 13, Muted)));
+            footer.Add(ActionButton(T("English", "Español (España)"), () =>
+            {
+                Language.Toggle();
+                SelectWindow();
+            }));
             host.Add(footer);
         }
 
         private void Start(WindowSource source)
         {
             if (!Visible || capture != null) return;
-            if (!source.Exists) { SelectWindow("Esa ventana se ha cerrado."); return; }
-            if (source.Minimized) { SelectWindow("Restaura la ventana de Windows y vuelve con Alt+Tab sin minimizarla."); return; }
+            if (!source.Exists) { SelectWindow(T("Esa ventana se ha cerrado.", "That window has closed.")); return; }
+            if (source.Minimized) { SelectWindow(T("Restaura la ventana de Windows y vuelve con Alt+Tab sin minimizarla.", "Restore the window and Alt+Tab back without minimizing it.")); return; }
             try
             {
                 target = source;
@@ -225,17 +231,17 @@ namespace Crossplay
                 screen.style.position = Position.Absolute;
                 screen.style.left = screen.style.right = screen.style.top = screen.style.bottom = 0;
                 stage.Add(screen);
-                message = Text("Conectando con Windows…", 16, Color.white);
+                message = Text(T("Conectando con Windows…", "Connecting to Windows…"), 16, Color.white);
                 message.style.whiteSpace = WhiteSpace.Normal;
                 message.style.unityTextAlign = TextAnchor.MiddleCenter;
                 Pad(message, 22, 10);
                 stage.Add(message);
                 host.Add(stage);
                 var controls = Row(Panel, 46, 10);
-                status = Stretch(Text("Conectando", 14, Mint, true));
+                status = Stretch(Text(T("Conectando", "Connecting"), 14, Mint, true));
                 controls.Add(status);
                 crop = new VideoCrop(stage, screen, controls);
-                controls.Add(ActionButton("Detener", () => SelectWindow(), true));
+                controls.Add(ActionButton(T("Detener", "Stop"), () => SelectWindow(), true));
                 host.Add(controls);
                 bar = Row(Panel, 64, 10);
                 host.Add(bar);
@@ -244,7 +250,7 @@ namespace Crossplay
             catch (Exception ex)
             {
                 Plugin.Log.LogWarning("Error al iniciar el capturador. " + ex.GetType().Name);
-                SelectWindow("No se pudo iniciar Crossplay.Capture.exe. Comprueba la instalación.");
+                SelectWindow(T("No se pudo iniciar Crossplay.Capture.exe. Comprueba la instalación.", "Could not start Crossplay.Capture.exe. Check your installation."));
             }
         }
 
@@ -257,12 +263,12 @@ namespace Crossplay
                 nextCheck = now + 0.5f;
                 if (state == -1 || !target.Exists)
                 {
-                    SelectWindow("Se ha cerrado la ventana de Windows.");
+                    SelectWindow(T("Se ha cerrado la ventana de Windows.", "The selected window has closed."));
                     return;
                 }
                 if (state < 0 || capture.Exited || (state == 0 && now - startTime > 12))
                 {
-                    SelectWindow("Windows no pudo capturar esa ventana. Prueba con otra o comprueba los permisos de captura.");
+                    SelectWindow(T("Windows no pudo capturar esa ventana. Prueba con otra o comprueba los permisos de captura.", "Windows could not capture that window. Try another one or check capture permissions."));
                     return;
                 }
             }
@@ -270,14 +276,14 @@ namespace Crossplay
             if (sharing && output != null)
             {
                 Plugin.SendAudio(capture);
-                if (capture.SoundFailed) mode.text = "Compartiendo sin audio";
+                if (capture.SoundFailed) mode.text = T("Compartiendo sin audio", "Sharing without audio");
             }
             if (state == 2)
             {
                 crop.Pause();
                 screen.style.display = DisplayStyle.None;
-                status.text = "En pausa";
-                message.text = "Restaura la ventana del PC y vuelve con Alt+Tab.";
+                status.text = T("En pausa", "Paused");
+                message.text = T("Restaura la ventana del PC y vuelve con Alt+Tab.", "Restore the window on your PC and Alt+Tab back.");
                 message.style.display = DisplayStyle.Flex;
                 return;
             }
@@ -304,7 +310,7 @@ namespace Crossplay
             {
                 message.style.display = DisplayStyle.None;
                 screen.style.display = DisplayStyle.Flex;
-                status.text = target.YouTube ? "YouTube" : "En directo";
+                status.text = target.YouTube ? "YouTube" : T("En directo", "Live");
             }
         }
     }

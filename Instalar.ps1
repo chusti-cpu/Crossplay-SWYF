@@ -1,19 +1,24 @@
 ﻿[CmdletBinding()]
 param(
     [string] $GameDir = 'C:\Program Files (x86)\Steam\steamapps\common\Scam With Your Friends',
+    [switch] $English,
     [switch] $Uninstall
 )
 $ErrorActionPreference = 'Stop'
+function Get-CrossplayText([string] $Spanish, [string] $Translation) {
+    if ($English) { return $Translation }
+    return $Spanish
+}
 if (!$PSBoundParameters.ContainsKey('GameDir') -and !(Test-Path -LiteralPath (Join-Path $GameDir 'Scam With Your Friends.exe'))) {
-    Write-Host 'En Steam, abre las propiedades del juego y busca Archivos instalados > Explorar.'
-    $GameDir = (Read-Host 'Pega la ruta de la carpeta que se ha abierto').Trim().Trim('"')
+    Write-Host (Get-CrossplayText 'En Steam, abre las propiedades del juego y busca Archivos instalados > Explorar.' "In Steam, open game properties and select Installed Files > Browse.")
+    $GameDir = (Read-Host (Get-CrossplayText 'Pega la ruta de la carpeta que se ha abierto' "Paste the path of the folder that opened")).Trim().Trim('"')
     if (!$GameDir) { return }
 }
 $GameDir = (Get-Item -LiteralPath $GameDir).FullName
 $exe = Join-Path $GameDir 'Scam With Your Friends.exe'
-if (-not [IO.File]::Exists($exe)) { throw "No se encuentra el juego en $GameDir. Indica su carpeta con -GameDir." }
+if (-not [IO.File]::Exists($exe)) { throw (Get-CrossplayText "No se encuentra el juego en $GameDir. Indica su carpeta con -GameDir." "Game not found in $GameDir. Specify the game folder with -GameDir.") }
 if (Get-Process -Name 'Scam With Your Friends' -ErrorAction SilentlyContinue | Where-Object { !$_.Path -or $_.Path -eq $exe }) {
-    throw 'Guarda la partida y cierra el juego antes de continuar.'
+    throw (Get-CrossplayText 'Guarda la partida y cierra el juego antes de continuar.' "Save and close the game before continuing.")
 }
 
 # Solo se admiten estas rutas, incluso al leer un registro de instalación anterior.
@@ -29,25 +34,31 @@ $dirs = @('BepInEx','BepInEx\core','BepInEx\plugins',$plugin,'BepInEx\patchers')
 foreach ($key in $dirs + $mod + $loader + $marker) {
     $item = Get-Item -LiteralPath (Join-Path $GameDir $key) -Force -ErrorAction SilentlyContinue
     if ($item -and (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or ($item.PSIsContainer -ne ($key -in $dirs)))) {
-        throw "Ruta inesperada o enlace en $key. No se ha modificado el juego."
+        throw (Get-CrossplayText "Ruta inesperada o enlace en $key. No se ha modificado el juego." "Unexpected path or link at $key. No changes were made.")
     }
 }
 function Get-CrossplayHash([string] $Path) {
-    if ([IO.File]::Exists($Path)) { return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash }
+    if (![IO.File]::Exists($Path)) { return }
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try {
+        $stream = [IO.File]::OpenRead($Path)
+        try { return [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-', '') }
+        finally { $stream.Dispose() }
+    } finally { $sha.Dispose() }
 }
 $owned = @{}
 $previous = Get-CrossplayHash $manifest
 if ($previous) {
     $record = Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json
-    if ($record.format -cne 'Crossplay-1') { throw "Registro desconocido en $manifest." }
+    if ($record.format -cne 'Crossplay-1') { throw (Get-CrossplayText "Registro desconocido en $manifest." "Unknown manifest format in $manifest.") }
     foreach ($entry in $record.files.PSObject.Properties) {
         if ($entry.Name -notin ($loader + $mod) -or $entry.Value -notmatch '^[0-9A-F]{64}$') {
-            throw 'El registro de Crossplay no es válido.'
+            throw (Get-CrossplayText 'El registro de Crossplay no es válido.' "Invalid Crossplay installation record.")
         }
         $owned[$entry.Name] = $entry.Value
     }
 } elseif ($Uninstall) {
-    Write-Host 'No hay una instalación registrada de Crossplay en esta carpeta.'
+    Write-Host (Get-CrossplayText 'No hay una instalación registrada de Crossplay en esta carpeta.' "No Crossplay installation found in this folder.")
     return
 }
 
@@ -67,11 +78,11 @@ if ($Uninstall) {
     foreach ($key in $mod + $loader) {
         $current = Get-CrossplayHash (Join-Path $GameDir $key)
         if ($current -and $current -ne $owned[$key]) {
-            if ($key -in $mod) { throw "El archivo $key ha cambiado. Revísalo antes de desinstalar." }
+            if ($key -in $mod) { throw (Get-CrossplayText "El archivo $key ha cambiado. Revísalo antes de desinstalar." "The file $key has changed. Check it before uninstalling.") }
             $keepLoader = $true
         }
     }
-    if ($keepLoader) { Write-Host 'Se conserva BepInEx por otros archivos, ajustes o mods.' }
+    if ($keepLoader) { Write-Host (Get-CrossplayText 'Se conserva BepInEx por otros archivos, ajustes o mods.' "Keeping BepInEx because other files, settings or mods are present.") }
     foreach ($key in $mod + $loader) {
         if ($owned[$key] -and !($keepLoader -and $key -in $loader)) { $changes[$key] = $null }
     }
@@ -82,11 +93,11 @@ if ($Uninstall) {
         $source = if ($key -in $mod) { Join-Path "$PSScriptRoot\dist\Crossplay" (Split-Path $key -Leaf) }
                   else { Join-Path "$PSScriptRoot\.tools\bep" $key }
         $hash = Get-CrossplayHash $source
-        if (!$hash) { throw "Falta el archivo $source." }
+        if (!$hash) { throw (Get-CrossplayText "Falta el archivo $source." "Missing file $source.") }
         $current = Get-CrossplayHash (Join-Path $GameDir $key)
         if ($current -and $current -ne $owned[$key]) {
             if ($key -in $loader -and $current -eq $hash) { continue }
-            throw "Se ha encontrado un archivo ajeno o modificado en $key. Se cancela la instalación para conservarlo."
+            throw (Get-CrossplayText "Se ha encontrado un archivo ajeno o modificado en $key. Se cancela la instalación para conservarlo." "Unknown or modified file at $key. Installation stopped to preserve it.")
         }
         $next[$key] = $hash
         if ($current -ne $hash) { $changes[$key] = [IO.File]::ReadAllBytes($source) }
@@ -104,7 +115,7 @@ try {
         $path = Join-Path $GameDir $key
         $hash = Get-CrossplayHash $path
         if ($hash) {
-            if ($hash -ne $owned[$key]) { throw "Se ha modificado $key durante la operación." }
+            if ($hash -ne $owned[$key]) { throw (Get-CrossplayText "Se ha modificado $key durante la operación." "The file $key changed during the operation.") }
             $backup = "$path.$([guid]::NewGuid().ToString('N')).bak"
             [IO.File]::Move($path, $backup)
             $backups[$path] = $backup
@@ -123,6 +134,7 @@ try {
     throw
 }
 foreach ($backup in $backups.Values) { Remove-Item -LiteralPath $backup -Force }
-if ($Uninstall) { Write-Host 'Crossplay desinstalado. Se conservan las preferencias y los registros.' }
-else { Write-Host 'Crossplay instalado. Abre el juego desde Steam y busca Crossplay en Escamazón.' }
+if ($Uninstall) { Write-Host (Get-CrossplayText 'Crossplay desinstalado. Se conservan las preferencias y los registros.' "Crossplay removed. Preferences and logs were kept.") }
+else { Write-Host (Get-CrossplayText 'Crossplay instalado. Abre el juego desde Steam y busca Crossplay en Escamazón.' "Crossplay installed. Launch the game from Steam and find Crossplay in Scamazon.") }
+
 

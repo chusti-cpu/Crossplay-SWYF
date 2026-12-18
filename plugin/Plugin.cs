@@ -12,7 +12,7 @@ using UnityEngine.UIElements;
 
 namespace Crossplay
 {
-    [BepInPlugin("mods.swyf.crossplay", "Crossplay", "2.0.0")]
+    [BepInPlugin("mods.swyf.crossplay", "Crossplay", "2.0.1")]
     public sealed partial class Plugin : BaseUnityPlugin
     {
         internal const string AppId = "crossplay";
@@ -33,6 +33,7 @@ namespace Crossplay
         {
             Log = Logger;
             Folder = Path.GetDirectoryName(Info.Location);
+            Language.Init(Config);
             installed = Config.Bind("Crossplay", "Installed", false, "Descargado desde Scamazon en este PC.");
             patches = new Harmony(Info.Metadata.GUID);
             try

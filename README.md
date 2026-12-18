@@ -4,9 +4,13 @@
 
 Mira YouTube desde el ordenador de la oficina desde el día 1. Mod no oficial para Windows.
 
-**[Descargar el instalador ZIP](https://github.com/chusti-cpu/Crossplay-SWYF/releases/download/v2.0.0-beta.1/Crossplay-Jugadores.zip)** · [Instrucciones](LEEME.txt) · [Compilar el mod](DESARROLLO.md)
+**[Descargar el instalador ZIP](https://github.com/chusti-cpu/Crossplay-SWYF/releases/download/v2.0.0-beta.2/Crossplay-Jugadores.zip)** · [Instrucciones](LEEME.txt) · [Compilar el mod](DESARROLLO.md)
 
 ![Crossplay en modo privado durante una llamada en el juego](assets/Crossplay-en-juego.jpg)
+
+[English instructions](README-EN.txt) · [English Steam guide](Steam-Guide-EN.txt) · [Guía de Steam en español](Guia-Steam.txt)
+
+**English / Español (España)** · Choose your language at the bottom of the window picker. Elige el idioma al pie del selector de ventana. Crossplay recuerda tu elección.
 
 ## Cómo empezar
 

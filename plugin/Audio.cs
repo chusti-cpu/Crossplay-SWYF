@@ -1,3 +1,4 @@
+using static Crossplay.Language;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -133,7 +134,7 @@ namespace Crossplay
         private void OnGUI()
         {
             if (Time.unscaledTime < showVolume)
-                GUI.Box(new Rect(20, 20, 240, 32), "Crossplay · Monitores " + volume + "%");
+                GUI.Box(new Rect(20, 20, 240, 32), T("Crossplay · Monitores ", "Crossplay · Monitors ") + volume + "%");
         }
 
         internal static void SendAudio(WindowCapture capture)

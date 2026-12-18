@@ -7,7 +7,8 @@ try {
     }
     Add-CrossplayEntry 'LICENSE' 'LICENSE.txt'
     Add-CrossplayEntry 'LEEME.txt' 'LEEME.txt'
-    foreach ($cmd in 'Instalar.cmd','Desinstalar.cmd') {
+    Add-CrossplayEntry 'README-EN.txt' 'README-EN.txt'
+    foreach ($cmd in 'Instalar.cmd','Desinstalar.cmd','Install.cmd','Uninstall.cmd') {
         $writer = [IO.StreamWriter]::new($archive.CreateEntry($cmd).Open(),[Text.Encoding]::ASCII)
         try {
             $text = Get-Content -LiteralPath (Join-Path $PSScriptRoot $cmd) -Raw

@@ -6,6 +6,10 @@
 2. Abre Instalar.cmd sin mover la carpeta Datos. Para escuchar a otros, instala el mod también en tu PC.
 3. Inicia el juego desde Steam. En el ordenador de la oficina, abre Escamazón → Crossplay → Descargar gratis. Está disponible desde el día 1.
 
+## Idioma
+
+Pulsa English o Español (España) abajo a la derecha al elegir ventana. Si ya hay un vídeo abierto, pulsa Detener para volver. Se guarda tu elección.
+
 ## Ver YouTube
 
 Reproduce el vídeo en una ventana aparte y déjala sin minimizar. Vuelve con Alt+Tab, abre Crossplay y pulsa Ver junto al navegador. Si no aparece, pulsa Actualizar o Ver todas.

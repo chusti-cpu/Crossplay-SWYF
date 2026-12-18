@@ -1,0 +1,61 @@
+TITLE
+Crossplay 2.0 | Watch YouTube on Your In-Game PC [Mod]
+
+DESCRIPTION
+Watch YouTube at your desk from day one. Learn how to install Crossplay, crop the video and try experimental screen sharing with proximity audio. Free Windows mod with English and Spanish (Spain) controls.
+
+GUIDE BODY
+
+[h1]Take a break between calls[/h1]
+Keep a video playing on your office computer while you take calls. Crossplay captures a window you choose on your real PC and displays it inside Scam With Your Friends.
+
+[b]Crossplay 2.0 Beta 2[/b] is an unofficial Windows mod. Local capture has been tested. Multiplayer video and proximity audio still need a two-player test.
+
+[h1]Download and install[/h1]
+[url=https://github.com/chusti-cpu/Crossplay-SWYF/releases/tag/v2.0.0-beta.2]Download Crossplay 2.0 Beta 2 on GitHub[/url]
+
+[olist]
+[*]Close the game. Under Assets, download [b]Crossplay-Jugadores.zip[/b]. The source code archives do not include the installer files you need.
+[*]Extract the entire ZIP. Run [b]Install.cmd[/b] with the Datos folder beside it. BepInEx is included. Follow the same steps to update.
+[*]Launch the game from Steam. On your office PC, open [b]Scamazon[/b], find [b]Crossplay[/b] and select [b]Download for free[/b]. If you already have it, select [b]Open[/b].
+[/olist]
+
+[h1]Switch between English and Spanish[/h1]
+If the store button says [b]Descargar gratis[/b] or [b]Abrir[/b], click it. In Crossplay, select [b]English[/b] at the bottom right of the window picker. To switch back, select [b]Español (España)[/b]. Crossplay remembers your choice.
+
+Already watching a video? Select [b]Stop[/b] or [b]Detener[/b] to return to the window picker.
+
+[h1]Watch your first video[/h1]
+[olist]
+[*]Play a YouTube video in a separate browser window. Keep the video tab active and leave the window open.
+[*]Press [b]Alt+Tab[/b] to return to the game. Open Crossplay and select [b]Watch[/b] next to your browser.
+[*]Select [b]Crop[/b] and drag a box around the video. Use [b]Reset crop[/b] to try again.
+[/olist]
+Use your browser to pause, skip or change your own playback volume.
+
+[h1]Watch with friends · Experimental[/h1]
+[b]Crossplay starts in private mode.[/b] When you share, the whole lobby can see the cropped area. It may also appear in game recordings. Audio capture can include other tabs and windows in the same browser process. Mute them before sharing.
+
+[b]At your desk[/b]
+After cropping, select [b]Share → Go live[/b]. Keep your in-game PC open. Select [b]Stop sharing[/b] to return to private viewing.
+
+[b]At a friend’s desk[/b]
+Install the mod on your PC to hear the stream. Walk up to your friend’s monitor. The sound is designed to fade as you walk away. Press [b]F7[/b] to lower monitor volume or [b]F8[/b] to raise it.
+
+[h1]Troubleshooting[/h1]
+[b]My browser is missing.[/b]
+Restore the browser window, Alt+Tab back and select [b]Refresh[/b]. Try [b]Show all[/b] if it still does not appear.
+
+[b]Sharing will not start.[/b]
+Use [b]Crop[/b] to mark the video first. Check that the browser window is still open and the same tab is active.
+
+[b]How do I uninstall Crossplay?[/b]
+Close the game and run [b]Uninstall.cmd[/b] from the extracted folder.
+
+[b]Tried multiplayer?[/b]
+Please leave a comment with your browser, whether you hosted or joined, and what your friend could see and hear as they moved away.
+
+[h1]Credits and licence[/h1]
+All original Crossplay code was generated using AI. This beta may contain bugs. The creator has not registered the mod and offers it free of charge as a non-profit project.
+
+The [url=https://github.com/chusti-cpu/Crossplay-SWYF/blob/v2.0.0-beta.2/LICENSE]MIT licence[/url] lets you use, modify and distribute the original code, including commercially. Keep the copyright and licence notices with copies or substantial portions of the code. The game, BepInEx and other third-party components retain their own licences.

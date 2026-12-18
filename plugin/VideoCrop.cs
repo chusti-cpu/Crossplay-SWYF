@@ -1,3 +1,4 @@
+using static Crossplay.Language;
 using UnityEngine;
 using UnityEngine.UIElements;
 using static Crossplay.Ui;
@@ -29,7 +30,7 @@ namespace Crossplay
             s.display = DisplayStyle.None;
             stage.Add(frame);
 
-            hint = Text("Arrastra para enmarcar el vídeo", 15, Ink, true);
+            hint = Text(T("Arrastra para enmarcar el vídeo", "Drag to frame the video"), 15, Ink, true);
             Pad(hint, 14, 6);
             Round(hint, 5);
             hint.style.position = Position.Absolute;
@@ -38,8 +39,8 @@ namespace Crossplay
             hint.style.display = DisplayStyle.None;
             stage.Add(hint);
 
-            fit = ActionButton("Rellenar", ToggleFit);
-            crop = ActionButton("Recortar", ToggleSelection);
+            fit = ActionButton(T("Rellenar", "Fill"), ToggleFit);
+            crop = ActionButton(T("Recortar", "Crop"), ToggleSelection);
             controls.Add(fit);
             controls.Add(crop);
             stage.RegisterCallback<PointerDownEvent>(Begin);
@@ -53,7 +54,7 @@ namespace Crossplay
         {
             bool fill = image.scaleMode == ScaleMode.ScaleToFit;
             image.scaleMode = fill ? ScaleMode.ScaleAndCrop : ScaleMode.ScaleToFit;
-            fit.text = fill ? "Ajustar" : "Rellenar";
+            fit.text = fill ? T("Ajustar", "Fit") : T("Rellenar", "Fill");
         }
 
         private void ToggleSelection()
@@ -78,7 +79,7 @@ namespace Crossplay
             CancelDrag();
             hint.style.display = active ? DisplayStyle.Flex : DisplayStyle.None;
             fit.style.display = active ? DisplayStyle.None : DisplayStyle.Flex;
-            crop.text = active ? "Cancelar" : cropped ? "Quitar recorte" : "Recortar";
+            crop.text = active ? T("Cancelar", "Cancel") : cropped ? T("Quitar recorte", "Reset crop") : T("Recortar", "Crop");
         }
 
         internal void Pause()

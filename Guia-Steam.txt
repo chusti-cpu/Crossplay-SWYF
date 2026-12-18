@@ -5,13 +5,16 @@ Pon un vídeo en YouTube, vuelve al juego y míralo en el ordenador de tu puesto
 La captura local de vídeo y audio está probada. El modo compartido es experimental y aún falta comprobarlo entre dos jugadores.
 
 [h1]Instalación[/h1]
-[url=https://github.com/chusti-cpu/Crossplay-SWYF/releases/tag/v2.0.0-beta.1]Descargar Crossplay 2.0[/url]
+[url=https://github.com/chusti-cpu/Crossplay-SWYF/releases/tag/v2.0.0-beta.2]Descargar Crossplay 2.0 Beta 2[/url]
 
 [olist]
 [*]Cierra el juego y extrae el ZIP completo.
 [*]Ejecuta [b]Instalar.cmd[/b] junto a la carpeta Datos. El paquete incluye BepInEx.
 [*]Inicia el juego desde Steam. En el ordenador de tu puesto, entra en [b]Escamazón → Crossplay → Descargar gratis[/b]. Si ya lo tienes, pulsa Abrir.
 [/olist]
+
+[h1]Cambiar el idioma[/h1]
+En la pantalla de selección de ventana, pulsa [b]Español (España)[/b] o [b]English[/b] abajo a la derecha. Si estás viendo un vídeo, pulsa Detener para volver. Crossplay recuerda tu elección.
 
 [h1]Cómo ver YouTube[/h1]
 [olist]
