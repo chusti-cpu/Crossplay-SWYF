@@ -5,6 +5,7 @@ try {
     function Add-CrossplayEntry($source,$dest) {
         [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive,(Join-Path $PSScriptRoot $source),$dest)
     }
+    Add-CrossplayEntry 'LICENSE' 'LICENSE.txt'
     Add-CrossplayEntry 'LEEME.txt' 'LEEME.txt'
     foreach ($cmd in 'Instalar.cmd','Desinstalar.cmd') {
         $writer = [IO.StreamWriter]::new($archive.CreateEntry($cmd).Open(),[Text.Encoding]::ASCII)
@@ -22,4 +23,5 @@ try {
     }
 } finally { $archive.Dispose() }
 Move-Item -LiteralPath "$path.tmp" -Destination $path -Force
+
 

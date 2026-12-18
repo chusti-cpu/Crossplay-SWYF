@@ -21,3 +21,9 @@ Empiezas en privado. Al pulsar **Compartir → Emitir**, toda la sala puede ver 
 La transmisión multijugador y el audio por proximidad siguen pendientes de prueba entre dos equipos. Para escuchar, instala el mod y acércate al monitor. F7 y F8 ajustan el volumen.
 
 Para desinstalar, cierra el juego y ejecuta **Desinstalar.cmd**.
+
+## Autoría y condiciones de uso
+
+El código propio de Crossplay se ha generado íntegramente con inteligencia artificial. Es una versión beta y puede contener errores. El modo multijugador aún está pendiente de prueba entre dos equipos.
+
+Según su creador, Crossplay no se ha registrado. Su creador lo ofrece gratis y sin ánimo de lucro. La licencia MIT permite usar, modificar y distribuir el código propio del mod, incluso con fines comerciales, siempre que conserves el aviso de derechos de autor y la licencia en las copias o partes sustanciales del código. El juego, BepInEx y los demás componentes de terceros conservan sus respectivas licencias.

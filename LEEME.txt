@@ -23,3 +23,9 @@ Tu monitor empieza en privado. Al emitir, toda la sala puede ver el recorte y es
 Acércate a su monitor. El volumen baja al alejarte. Usa F7 para bajar el sonido de los monitores y F8 para subirlo. Si eres quien emite, controla tu propio sonido desde el navegador.
 
 Para desinstalar, cierra el juego y abre Desinstalar.cmd.
+
+Autoría y condiciones de uso
+
+El código propio de Crossplay se ha generado íntegramente con inteligencia artificial. Es una versión beta y puede contener errores. El modo multijugador aún está pendiente de prueba entre dos equipos.
+
+Según su creador, Crossplay no se ha registrado. Su creador lo ofrece gratis y sin ánimo de lucro. La licencia MIT permite usar, modificar y distribuir el código propio del mod, incluso con fines comerciales, siempre que conserves el aviso de derechos de autor y la licencia en las copias o partes sustanciales del código. El juego, BepInEx y los demás componentes de terceros conservan sus respectivas licencias.
